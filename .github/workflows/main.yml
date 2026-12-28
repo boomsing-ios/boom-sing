@@ -1,0 +1,15 @@
+name: Unzip
+on: workflow_dispatch
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o boom-sing-main.zip
+          rm boom-sing-main.zip
+          git config user.name "boomsing-ios"
+          git config user.email "i7659.2699@gmail.com"
+          git add -A
+          git commit -m "Unzip project"
+          git push
