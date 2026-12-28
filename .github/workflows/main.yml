@@ -1,0 +1,20 @@
+name: Unzip
+on: workflow_dispatch
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o "*.zip"
+          rm -f *.zip
+          mkdir -p workflows-backup
+          cp -r .github/workflows/* workflows-backup/ 2>/dev/null || true
+          git checkout -- .github/workflows/
+          git config user.name "boomsing-ios"
+          git config user.email "i7659.2699@gmail.com"
+          git add -A
+          git commit -m "Unzip project"
+          git push
